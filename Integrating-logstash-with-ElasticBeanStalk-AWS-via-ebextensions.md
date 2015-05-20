@@ -143,4 +143,5 @@ Once you deploy your zipped application on ebs, you will soon see the logs flowi
 
 # Download the zipped format
 
-You can download the files from [https://github.com/dhanugupta/ebs-logstash](ebs logstash repo). Delete the image and zipped them and upload to EBS Instance.
+You can download the files from [https://github.com/dhanugupta/ebs-logstash](ebs logstash repo).
+Zipped them and upload it.
