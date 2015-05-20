@@ -53,6 +53,8 @@ output {
 }
 }
 ```
+This script will start sending tomcat-app container logs to elasticsearch instance. you can update it with elastic search host/username/password information.
+
 # Post hook run script
 Create the .ebextensions/01-pre.config file with following contents:
 ```
@@ -88,3 +90,5 @@ export HOME=/var/lib/logstash
     2> /var/log/logstash/logstash.err \
     &
 ```
+# Elastic search instance log display
+Once you deploy your zipped application on ebs, you will soon see the logs flowing to elastic search instance like this:
