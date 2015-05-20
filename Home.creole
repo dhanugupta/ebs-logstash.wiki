@@ -53,3 +53,38 @@ output {
 }
 }
 ```
+# Post hook run script
+Create the .ebextensions/01-pre.config file with following contents:
+```
+commands:
+    100-create-posthook-dir:
+        command: "mkdir /opt/elasticbeanstalk/hooks/appdeploy/post"
+        test: "[ ! -d /opt/elasticbeanstalk/hooks/appdeploy/post ]"
+container_commands:
+    100-chmod-posthooks:
+        command: "chmod +x .ebextensions/hooks/appdeploy/post/*"
+    200-copy-posthooks:
+        command: "cp .ebextensions/hooks/appdeploy/post/* /opt/elasticbeanstalk/hooks/appdeploy/post/"
+```
+Above script will create hooks directory for ElasticBeanstalk and copy the post hooks to it.
+
+Next step is to run the logstash as a background process.
+
+Create the .ebextensions/hooks/appdeploy/post/logstash-background-job.sh script which will start logstash after deployment:
+```
+#!/usr/bin/env bash
+
+for pid in `ps aux | grep /etc/logstash/conf.d | grep -v grep | tr -s ' ' | cut -d ' ' -f 2`
+do
+    kill -9 $pid
+done
+
+export HOME=/var/lib/logstash
+
+/opt/logstash/bin/logstash \
+    -f /etc/logstash/conf.d \
+    -l /var/log/logstash/logstash.log \
+    > /var/log/logstash/logstash.stdout \
+    2> /var/log/logstash/logstash.err \
+    &
+```
