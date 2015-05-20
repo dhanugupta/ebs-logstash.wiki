@@ -3,6 +3,13 @@ Deploying logstash with Elastic Bean Stalk via ebextensions method.
 
 Note: This tutorial assumes that you have knowledge about deploying elastic bean stalk aws via Dockerrun.aws.json
 
+# Dockerrun.aws.json
+This is sample aws json format, which support multiple container AWS feature.
+I am using tomcat8.0 public image as an example, you can update with any docker image from public or private respository.
+
+```
+```
+
 #Install logstash
 To install logstash on deployment create .ebextensions/02-logstash.config file with following content:
 ```files:
@@ -92,3 +99,9 @@ export HOME=/var/lib/logstash
 ```
 # Elastic search instance log display
 Once you deploy your zipped application on ebs, you will soon see the logs flowing to elastic search instance like this:
+
+![alt text](https://github.com/dhanugupta/ebs-logstash/blob/master/es-logs.png)
+
+# Download the zipped format
+
+You can download the files from [https://github.com/dhanugupta/ebs-logstash](ebs logstash repo). Delete the image and zipped them and upload to EBS Instance.
