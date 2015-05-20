@@ -1,4 +1,4 @@
-# ebs-logstash
+# EBS AWS - logstash
 Deploying logstash with Elastic Bean Stalk via ebextensions method.
 
 Note: This tutorial assumes that you have knowledge about deploying elastic bean stalk aws via Dockerrun.aws.json
@@ -8,6 +8,45 @@ This is sample aws json format, which support multiple container AWS feature.
 I am using tomcat8.0 public image as an example, you can update with any docker image from public or private respository.
 
 ```
+{
+  "AWSEBDockerrunVersion": 2,
+  "volumes": [
+    {
+      "name": "tomcat-app",
+      "host": {
+        "sourcePath": "/var/app/current/tomcat-app"
+      }
+    }
+  ],
+  "containerDefinitions": [
+    {
+      "name": "tomcat-app",
+      "image": "tomcat:8.0",
+      "essential": true,
+      "memory": 512,
+      "portMappings": [
+        {
+          "hostPort": 80,
+          "containerPort": 8080
+        }
+      ],
+      "environment":[
+          { "name" : "ENV", "value" : "qa" }
+      ],
+      "mountPoints": [
+        {
+          "sourceVolume": "awseb-logs-tomcat-app",
+          "containerPath": "/usr/local/tomcat/logs"
+        },
+        {
+          "sourceVolume": "tomcat-app",
+          "containerPath": "/usr/local/tomcat/webapps/ROOT",
+          "readOnly": true
+        }
+      ]
+    }
+  ]
+}
 ```
 
 #Install logstash
