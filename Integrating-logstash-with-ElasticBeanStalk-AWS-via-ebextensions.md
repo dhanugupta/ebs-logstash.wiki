@@ -139,7 +139,7 @@ export HOME=/var/lib/logstash
 # Elastic search instance log display
 Once you deploy your zipped application on ebs, you will soon see the logs flowing to elastic search instance like this:
 
-![alt text](https://github.com/dhanugupta/ebs-logstash/blob/master/es-logs.png)
+![alt text](https://github.com/dhanugupta/images/blob/master/es-logs.png)
 
 # Download the zipped format
 
